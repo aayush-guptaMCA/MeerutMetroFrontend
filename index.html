@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meerut RRTS & Metro Route Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+   
+     <div class="container">
+    <header><h1>🚇 Meerut RRTS & Metro Route Finder</h1></header>
+    
+    <div class="selection-box">
+      <div class="field">
+        <label>From Station</label>
+        <select id="from"><option value="">-- Select --</option></select>
+      </div>
+      <div class="field">
+        <label>To Station</label>
+        <select id="to"><option value="">-- Select --</option></select>
+      </div>
+      <div class="btn-group">
+        <button id="routeBtn" class="btn btn-primary">🔍 Find Route</button>
+        <button id="swapBtn" class="btn btn-secondary">⇄ Swap</button>
+      </div>
+    </div>
+    
+    <div id="summary" class="summary hidden">
+      <div class="summary-item"><span class="label">Total Fare</span><span class="value" id="totalFare">--</span></div>
+      <div class="summary-item"><span class="label">Total Time</span><span class="value" id="totalTime">--</span></div>
+      <div class="summary-item"><span class="label">Total Distance</span><span class="value" id="totalDistance">--</span></div>
+    </div>
+    
+    <div id="routeDetails" class="route-details hidden">
+      <div class="line-info" id="lineInfo"></div>
+      <ul class="station-list" id="stationList"></ul>
+    </div>
+    
+    <div id="errorMsg" class="error hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

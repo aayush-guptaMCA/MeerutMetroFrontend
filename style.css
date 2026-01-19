@@ -1,0 +1,168 @@
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; padding: 10px; }
+    
+    .container { 
+      width: 100%; 
+      max-width: 500px; 
+      margin: 0 auto; 
+      background: #fff; 
+      border-radius: 12px; 
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2); 
+      overflow: hidden; 
+    }
+    
+    header { 
+      background: linear-gradient(135deg, #3b5998, #192f6a); 
+      color: #fff; 
+      padding: 12px; 
+      text-align: center; 
+    }
+    header h1 { font-size: clamp(1rem, 4vw, 1.3rem); }
+    
+    /* Selection Box - Responsive Grid */
+    .selection-box { 
+      padding: 12px; 
+      background: #f8f9fa; 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 10px; 
+    }
+    
+    .field { display: flex; flex-direction: column; }
+    .field label { font-weight: 600; font-size: 0.75rem; color: #333; margin-bottom: 4px; }
+    .field select { 
+      padding: 10px 8px; 
+      border: 2px solid #ddd; 
+      border-radius: 6px; 
+      font-size: 0.85rem; 
+      width: 100%;
+      appearance: none;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 10px center;
+    }
+    .field select:focus { outline: none; border-color: #3b5998; }
+    
+    .btn-group { grid-column: span 2; display: flex; gap: 8px; }
+    .btn { 
+      flex: 1; 
+      padding: 10px 8px; 
+      border: none; 
+      border-radius: 6px; 
+      font-size: 0.85rem; 
+      font-weight: 600; 
+      cursor: pointer; 
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #3b5998, #192f6a); color: #fff; }
+    .btn-secondary { background: #e9ecef; color: #333; }
+    
+    /* Summary - Responsive */
+    .summary { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      padding: 10px 8px; 
+      background: #f0f4ff; 
+      border-bottom: 1px solid #ddd; 
+    }
+    .summary-item { text-align: center; padding: 4px; }
+    .summary-item .label { font-size: clamp(0.6rem, 2vw, 0.7rem); color: #666; display: block; }
+    .summary-item .value { font-size: clamp(0.85rem, 3vw, 1rem); font-weight: 700; color: #3b5998; }
+    
+    /* Route Details */
+    .route-details { padding: 10px; max-height: 45vh; overflow-y: auto; }
+    .line-info { 
+      background: #fffbe6; 
+      border-left: 3px solid #f5c518; 
+      padding: 8px 10px; 
+      margin-bottom: 10px; 
+      font-size: clamp(0.7rem, 2.5vw, 0.8rem); 
+      color: #856404; 
+      border-radius: 0 6px 6px 0; 
+    }
+    
+    .station-list { list-style: none; padding-left: 24px; position: relative; }
+    .station-list::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 3px; background: #c00; border-radius: 2px; }
+    
+    .station-list li { 
+      position: relative; 
+      padding: 8px 0 8px 14px; 
+      border-bottom: 1px dashed #eee; 
+      font-size: clamp(0.75rem, 2.5vw, 0.85rem); 
+    }
+    .station-list li:last-child { border-bottom: none; }
+    .station-list li::before { 
+      content: ''; 
+      position: absolute; 
+      left: -20px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      width: 10px; 
+      height: 10px; 
+      background: #fff; 
+      border: 3px solid #c00; 
+      border-radius: 50%; 
+    }
+    .station-list li.interchange::before { background: #f5c518; border-color: #f5c518; }
+    
+    .station-name { font-weight: 600; color: #222; word-break: break-word; }
+    .station-meta { 
+      font-size: clamp(0.6rem, 2vw, 0.7rem); 
+      color: #666; 
+      margin-top: 3px; 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 6px; 
+    }
+    
+    .change-badge { 
+      display: inline-block; 
+      background: #ffc107; 
+      color: #333; 
+      font-size: 0.6rem; 
+      font-weight: 600; 
+      padding: 2px 5px; 
+      border-radius: 3px; 
+      margin-left: 5px; 
+      vertical-align: middle;
+    }
+    
+    .error { padding: 10px; background: #ffe6e6; color: #c00; text-align: center; font-size: 0.8rem; }
+    .hidden { display: none !important; }
+    
+    .station-list.metro::before { background: #e91e63; }
+    .station-list.metro li::before { border-color: #e91e63; }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+    
+    /* Mobile - Small (< 360px) */
+    @media (max-width: 359px) {
+      .selection-box { grid-template-columns: 1fr; }
+      .btn-group { grid-column: span 1; flex-direction: column; }
+      .summary { grid-template-columns: 1fr; gap: 6px; }
+      .summary-item { display: flex; justify-content: space-between; padding: 4px 10px; }
+      .summary-item .label { display: inline; }
+    }
+    
+    /* Mobile - Regular (360px - 480px) */
+    @media (min-width: 360px) and (max-width: 480px) {
+      .selection-box { grid-template-columns: 1fr; }
+      .btn-group { grid-column: span 1; }
+    }
+    
+    /* Tablet & Desktop (> 480px) */
+    @media (min-width: 481px) {
+      body { padding: 20px; }
+      .container { border-radius: 16px; }
+      header { padding: 16px; }
+      .selection-box { padding: 16px; gap: 12px; }
+      .field select { padding: 12px 10px; }
+      .btn { padding: 12px; }
+      .route-details { padding: 14px; max-height: 50vh; }
+      .station-list li { padding: 10px 0 10px 14px; }
+    }
+    
+    /* Large Desktop (> 768px) */
+    @media (min-width: 769px) {
+      .container { max-width: 550px; }
+      .route-details { max-height: 55vh; }
+    }
